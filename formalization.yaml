@@ -1,10 +1,11 @@
 version: "v0.4"
 project:
-  name: "Erdős Problem 635: exact maximum for t = 1"
+  name: "Erdős Problem 635: logarithmic lower bound at threshold two"
   description: >-
-    For every natural N, the largest subset of the integers 1 through N in which
-    no positive difference divides its larger endpoint has size floor((N+1)/2).
-    Consecutive pairs give the upper bound; the odd integers attain it.
+    Formalizes Erdős's construction at threshold two. For every integer N at least 2,
+    the odd elements of [1,N], together with the powers of two with positive odd exponent,
+    form an admissible set of size floor((N+1)/2) + 1 + floor(log_4(floor(N/2))).
+    Consequently its size is at least N/2 + log(N)/(2 log(4)).
   authors: ["AItoBit"]
   license: "Apache-2.0"
   responsible_maintainers: ["AItoBit"]
@@ -18,14 +19,14 @@ sources:
     relationship: "formalizes"
     contributors:
       - name: "Paul Erdős"
-        role: "problem proposer; recorded the threshold-one construction"
-  - title: "Formal Conjectures PR #7346 at a9ded62"
+        role: "problem proposer; recorded the threshold-two construction"
+  - title: "Formal Conjectures PR #7346 at bdead03"
     type: "formalization"
-    id: "https://github.com/AItoBit/formal-conjectures/blob/a9ded62fc9373c31f9253de53fe617219ed31c73/FormalConjectures/ErdosProblems/635.lean"
+    id: "https://github.com/AItoBit/formal-conjectures/blob/bdead03bd9e5922d1fd9f82b37e80b0aa5d8c4ab/FormalConjectures/ErdosProblems/635.lean"
     relationship: "adapts"
     license: "Apache-2.0"
 status:
-  scope: "The exact maximum at t = 1 only. The general extremal question, asymptotic question and t = 2 bound are not included."
+  scope: "Exact cardinality of the threshold-two construction and its logarithmic lower bound. No matching upper bound, threshold-one result, or solution of the general problem is claimed."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -34,26 +35,34 @@ automation:
     - method: "agent"
       models: ["ChatGPT"]
       framework: "ChatGPT"
-      tool_setup: "Adapted the already-public Lean proof to the standalone Palomar template."
+      tool_setup: "Lean and Mathlib; formalization checked in Formal Conjectures CI and ported to the standalone Comparator layout."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud computer"
-      prompting_notes: "Preserve the exact threshold-one statement, definitions and proof."
+      prompting_notes: "Formalize the threshold-two construction; preserve the scope of Erdős's known lower bound."
   spend_usd: "not tracked"
-  notes: "The independent package reuses the public proof. This describes the packaging work, not an unverified claim about how the original proof was produced."
+  notes: "The mathematical construction is credited to Erdős, not to the formalization agent."
 fidelity:
-  divergences: "The solution ports only the exact threshold-one variant. Natural subtraction truncates, and the positive threshold ensures only a < b is constrained."
+  divergences: "The exact cardinality uses natural-number division and Nat.log. The asymptotic corollary uses Real.log, with the explicit witness c = 1/(2 log 4) and N₀ = 2 in the proof."
 review:
   status: "self-assessed"
   reviewers: []
-  notes: "The original proof is publicly available in PR #7346. No independent review of this standalone package is claimed."
+  notes: "No independent editorial acceptance is claimed."
 alignment:
   namespace: "Erdos635"
   statements:
-    - source: "Erdős Problems 635, threshold-one observation"
-      lean: "Erdos635.erdos_635.variants.t_eq_one"
+    - source: "Erdős Problems 635, exact size of the threshold-two construction"
+      lean: "Erdos635.exists_admissible_two_log"
       module: "Solution"
       status: "proved"
-      note: "The denominator 2 uses natural-number division, i.e. the floor."
-acknowledgements: "Lean, Mathlib and the Formal Conjectures authors."
+      note: "This is the size of the constructed set, not the optimum."
+    - source: "Explicit lower bound from Erdős's threshold-two construction"
+      lean: "Erdos635.explicit_logarithmic_lower_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős Problems 635, logarithmic lower bound at threshold two"
+      lean: "Erdos635.erdos_635.variants.logarithmic_lower_bound"
+      module: "Solution"
+      status: "proved"
+acknowledgements: "Paul Erdős, Thomas Bloom, Lean, Mathlib, and the Formal Conjectures authors."

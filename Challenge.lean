@@ -16,16 +16,21 @@ limitations under the License.
 module
 
 public import Mathlib.Data.Finset.Card
-public import Mathlib.Data.Finset.Lattice.Fold
-public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.IntervalCases
 
 /-!
-# Erdős Problem 635: the exact maximum for t = 1
+# Erdős Problem 635: the threshold-two lower bound
 
-Adapted from the proof in AItoBit/formal-conjectures at
-a9ded62fc9373c31f9253de53fe617219ed31c73, under Apache-2.0.
-The extremal problem for arbitrary thresholds is not included.
+Formalizes Erdős's construction in https://www.erdosproblems.com/635.
+Take the odd numbers and the powers of two with positive odd exponent.
+The exact size of this construction and its logarithmic consequence are proved;
+this is not a matching upper bound or a solution for general thresholds.
 -/
 
 @[expose] public section
@@ -38,17 +43,29 @@ open Finset
 def IsAdmissible (t : ℕ) (A : Finset ℕ) : Prop :=
   ∀ a ∈ A, ∀ b ∈ A, t ≤ b - a → ¬ (b - a) ∣ b
 
-open scoped Classical in
-/-- The largest size of an admissible subset of $\{1,\ldots,N\}$. -/
-noncomputable def maxCard (t N : ℕ) : ℕ :=
-  ((Finset.Icc 1 N).powerset.filter (IsAdmissible t)).sup Finset.card
+/-- For every $N \ge 2$, the construction gains at least $1+\lfloor\log_4(N/2)\rfloor$
+elements over the odd-number bound. -/
+theorem exists_admissible_two_log (N : ℕ) (hN : 2 ≤ N) :
+    ∃ A : Finset ℕ, A ⊆ Icc 1 N ∧ IsAdmissible 2 A ∧
+      A.card = (N + 1) / 2 + (Nat.log 4 (N / 2) + 1) := by
+  sorry
+
+/-- For every $N \ge 2$, an admissible set has size at least
+$N/2+\log(N)/(2\log(4))$ at threshold two. -/
+theorem explicit_logarithmic_lower_bound (N : ℕ) (hN : 2 ≤ N) :
+    ∃ A : Finset ℕ, A ⊆ Finset.Icc 1 N ∧ IsAdmissible 2 A ∧
+      (N : ℝ) / 2 + (2 * Real.log 4)⁻¹ * Real.log N ≤ A.card := by
+  sorry
 
 /--
-Erdős observes that when $t=1$ the maximum possible is
-$\lvert A\rvert=\lfloor\frac{N+1}{2}\rfloor$, achieved by taking $A$ to be all odd numbers
-in $\{1,\ldots,N\}$.
+Erdős observes that when $t=2$ there exists such an $A$ with
+$\lvert A\rvert \geq \frac{N}{2}+c\log N$ for some constant $c>0$: take $A$ to be the union
+of all odd numbers together with numbers of the shape $2^k$ with $k$ odd.
 -/
-theorem erdos_635.variants.t_eq_one (N : ℕ) : maxCard 1 N = (N + 1) / 2 := by
+theorem erdos_635.variants.logarithmic_lower_bound :
+    ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, ∃ A : Finset ℕ,
+      A ⊆ Finset.Icc 1 N ∧ IsAdmissible 2 A ∧
+        (N : ℝ) / 2 + c * Real.log N ≤ A.card := by
   sorry
 
 end Erdos635

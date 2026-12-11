@@ -2,9 +2,13 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Erdos635.erdos_635.variants.t_eq_one"
+    "Erdos635.exists_admissible_two_log",
+    "Erdos635.explicit_logarithmic_lower_bound",
+    "Erdos635.erdos_635.variants.logarithmic_lower_bound"
   ],
-  "definition_names": [],
+  "definition_names": [
+    "Erdos635.IsAdmissible"
+  ],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
