@@ -1,0 +1,59 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 635: exact maximum for t = 1"
+  description: >-
+    For every natural N, the largest subset of the integers 1 through N in which
+    no positive difference divides its larger endpoint has size floor((N+1)/2).
+    Consecutive pairs give the upper bound; the odd integers attain it.
+  authors: ["AItoBit"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["AItoBit"]
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B75", "05D05"]
+sources:
+  - title: "Erdős Problems, Problem 635"
+    type: "web post"
+    id: "https://www.erdosproblems.com/635"
+    relationship: "formalizes"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem proposer; recorded the threshold-one construction"
+  - title: "Formal Conjectures PR #7346 at a9ded62"
+    type: "formalization"
+    id: "https://github.com/AItoBit/formal-conjectures/blob/a9ded62fc9373c31f9253de53fe617219ed31c73/FormalConjectures/ErdosProblems/635.lean"
+    relationship: "adapts"
+    license: "Apache-2.0"
+status:
+  scope: "The exact maximum at t = 1 only. The general extremal question, asymptotic question and t = 2 bound are not included."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT"]
+      framework: "ChatGPT"
+      tool_setup: "Adapted the already-public Lean proof to the standalone Palomar template."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud computer"
+      prompting_notes: "Preserve the exact threshold-one statement, definitions and proof."
+  spend_usd: "not tracked"
+  notes: "The independent package reuses the public proof. This describes the packaging work, not an unverified claim about how the original proof was produced."
+fidelity:
+  divergences: "The solution ports only the exact threshold-one variant. Natural subtraction truncates, and the positive threshold ensures only a < b is constrained."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The original proof is publicly available in PR #7346. No independent review of this standalone package is claimed."
+alignment:
+  namespace: "Erdos635"
+  statements:
+    - source: "Erdős Problems 635, threshold-one observation"
+      lean: "Erdos635.erdos_635.variants.t_eq_one"
+      module: "Solution"
+      status: "proved"
+      note: "The denominator 2 uses natural-number division, i.e. the floor."
+acknowledgements: "Lean, Mathlib and the Formal Conjectures authors."
